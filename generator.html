@@ -1,14 +1,1696 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020604">
+<title>JualinAI Generator</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#020604;
+  color:#f5f7f6;
+  line-height:1.6;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:rgba(2,6,4,.95);
+  border-bottom:1px solid rgba(0,255,100,.12);
+  backdrop-filter:blur(15px);
+}
+
+.logo{
+  color:#18d85c;
+  font-size:24px;
+  font-weight:800;
+}
+
+.logo span{
+  color:#fff;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.login{
+  color:#aaa;
+  text-decoration:none;
+}
+
+.btn{
+  border:0;
+  border-radius:14px;
+  padding:13px 20px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-green{
+  background:#10d45a;
+  color:#001c0b;
+  box-shadow:0 8px 25px rgba(16,212,90,.2);
+}
+
+.btn-outline{
+  background:transparent;
+  color:#fff;
+  border:1px solid #194b2c;
+}
+
+.container{
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+.hero{
+  padding:75px 0 45px;
+  text-align:center;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 15px;
+  border:1px solid #15592d;
+  border-radius:30px;
+  color:#18d85c;
+  background:rgba(0,255,100,.04);
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font-size:clamp(38px,7vw,70px);
+  line-height:1.05;
+  max-width:850px;
+  margin:auto;
+  font-weight:850;
+}
+
+.green{
+  color:#18d85c;
+}
+
+.hero p{
+  max-width:700px;
+  margin:25px auto;
+  color:#8d9992;
+  font-size:18px;
+}
+
+.hero-buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.checks{
+  margin-top:18px;
+  color:#c8d0cb;
+  font-size:14px;
+}
+
+.checks span{
+  margin:0 7px;
+}
+
+.generator{
+  padding:35px 0 80px;
+}
+
+.card{
+  background:linear-gradient(145deg,#07100b,#030704);
+  border:1px solid #163d25;
+  border-radius:25px;
+  padding:28px;
+  margin-bottom:30px;
+  box-shadow:0 15px 50px rgba(0,0,0,.25);
+}
+
+.card h2{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.card-subtitle{
+  color:#89958e;
+  margin-bottom:25px;
+}
+
+.form-group{
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:700;
+  color:#dbe3de;
+}
+
+input,
+textarea,
+select{
+  width:100%;
+  border:1px solid #244232;
+  background:#030604;
+  color:#fff;
+  border-radius:15px;
+  padding:15px 17px;
+  outline:none;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+  border-color:#15d65b;
+  box-shadow:0 0 0 3px rgba(21,214,91,.08);
+}
+
+textarea{
+  min-height:130px;
+  resize:vertical;
+}
+
+.upload{
+  border:2px dashed #245b38;
+  border-radius:22px;
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  cursor:pointer;
+  transition:.2s;
+  overflow:hidden;
+}
+
+.upload:hover{
+  border-color:#16d65b;
+  background:rgba(22,214,91,.03);
+}
+
+.upload-content{
+  color:#87948c;
+}
+
+.upload-icon{
+  font-size:50px;
+  margin-bottom:8px;
+}
+
+.upload-title{
+  color:#fff;
+  font-weight:800;
+  font-size:19px;
+}
+
+.preview-img{
+  max-width:100%;
+  max-height:280px;
+  border-radius:15px;
+  display:none;
+  object-fit:contain;
+}
+
+input[type=file]{
+  display:none;
+}
+
+.generate{
+  width:100%;
+  font-size:17px;
+  padding:17px;
+  margin-top:5px;
+}
+
+.loading{
+  display:none;
+  text-align:center;
+  padding:20px;
+  color:#18d85c;
+}
+
+.spinner{
+  display:inline-block;
+  width:22px;
+  height:22px;
+  border:3px solid #174b29;
+  border-top-color:#18d85c;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  vertical-align:middle;
+  margin-right:8px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.result{
+  display:none;
+}
+
+.result-header{
+  color:#18d85c;
+  font-weight:800;
+  margin-bottom:15px;
+  font-size:17px;
+}
+
+.result-title{
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.result-description{
+  color:#b4beb8;
+  font-size:17px;
+  margin-bottom:20px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:18px;
+}
+
+.hashtags{
+  color:#18d85c;
+  margin-bottom:25px;
+  font-weight:600;
+}
+
+.result-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.history-item{
+  border:1px solid #153a23;
+  border-radius:15px;
+  padding:17px;
+  margin-top:12px;
+  background:#030805;
+}
+
+.history-item strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+.history-item small{
+  color:#7e8a83;
+}
+
+.history-actions{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+}
+
+.small-btn{
+  padding:8px 12px;
+  border-radius:9px;
+  border:1px solid #214c30;
+  background:#07130b;
+  color:#fff;
+}
+
+.features{
+  padding:50px 0 100px;
+}
+
+.section-title{
+  text-align:center;
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.section-text{
+  text-align:center;
+  color:#87938c;
+  max-width:650px;
+  margin:0 auto 40px;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.feature{
+  border:1px solid #153b24;
+  background:#040905;
+  border-radius:20px;
+  padding:25px;
+}
+
+.feature-icon{
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.feature h3{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#87938c;
+}
+
+.footer{
+  border-top:1px solid #122619;
+  padding:30px 0;
+  text-align:center;
+  color:#66736b;
+}
+
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#12d65b;
+  color:#001c0b;
+  padding:13px 20px;
+  border-radius:12px;
+  font-weight:800;
+  z-index:999;
+  transition:.3s;
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:700px){
+
+  .header{
+    padding:0 18px;
+    height:62px;
+  }
+
+  .logo{
+    font-size:20px;
+  }
+
+  .login{
+    display:none;
+  }
+
+  .header-right{
+    gap:8px;
+  }
+
+  .header .btn{
+    padding:10px 14px;
+    font-size:13px;
+  }
+
+  .hero{
+    padding:50px 0 30px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  .checks span{
+    display:inline-block;
+    margin:3px;
+  }
+
+  .card{
+    padding:20px;
+    border-radius:20px;
+  }
+
+  .feature-grid{
+    grid-template-columns:1fr;
+  }
+
+  .section-title{
+    font-size:31px;
+  }
+}
+</style>
 </head>
 
 <body>
-  
-</body>
 
+<header class="header">
+  <div class="logo">✦ <span>Jualin</span>AI</div>
+
+  <div class="header-right">
+    <a href="#" class="login">Masuk</a>
+    <button class="btn btn-green" onclick="scrollToGenerator()">
+      Mulai Gratis
+    </button>
+  </div>
+</header>
+
+
+<main>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="badge">✨ AI untuk jualan lebih mudah</div>
+
+    <h1>
+      Foto produk jadi
+      <span class="green">konten jualan.</span>
+    </h1>
+
+    <p>
+      Upload foto produk kamu, isi informasi produk,
+      lalu JualinAI membantu membuat judul, deskripsi,
+      caption WhatsApp, hashtag, dan ide promosi.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn btn-green" onclick="scrollToGenerator()">
+        🚀 Coba Gratis
+      </button>
+
+      <button class="btn btn-outline" onclick="scrollToGenerator()">
+        Lihat Cara Kerja
+      </button>
+    </div>
+
+    <div class="checks">
+      <span>✓ Tanpa kartu kredit</span>
+      <span>✓ Bisa dari HP</span>
+      <span>✓ Mudah digunakan</span>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="generator" id="generator">
+
+<div class="container">
+
+<!-- HASIL -->
+<div class="card result" id="resultCard">
+
+  <div class="result-header">
+    ✨ AI GENERATED
+  </div>
+
+  <div class="result-title" id="resultTitle">
+    —
+  </div>
+
+  <div class="result-description" id="resultDescription">
+    —
+  </div>
+
+  <div class="price" id="resultPrice">
+    —
+  </div>
+
+  <div class="hashtags" id="resultHashtags">
+    —
+  </div>
+
+  <div class="result-actions">
+
+    <button class="btn btn-green" onclick="copyContent()">
+      📋 Salin Konten
+    </button>
+
+    <button class="btn btn-outline" onclick="shareWhatsApp()">
+      💬 WhatsApp
+    </button>
+
+    <button class="btn btn-outline" onclick="generateAgain()">
+      🔄 Buat Lagi
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- FORM -->
+<div class="card">
+
+  <h2>📸 Produk Kamu</h2>
+
+  <p class="card-subtitle">
+    Masukkan informasi produk untuk membuat konten promosi.
+  </p>
+
+
+  <div class="form-group">
+
+    <label>Foto Produk</label>
+
+    <div class="upload" id="uploadBox"
+         onclick="document.getElementById('productImage').click()">
+
+      <div class="upload-content" id="uploadContent">
+
+        <div class="upload-icon">📸</div>
+
+        <div class="upload-title">
+          Upload foto produk
+        </div>
+
+        <div>
+          Tap di sini untuk memilih foto dari HP
+        </div>
+
+      </div>
+
+      <img
+        id="previewImage"
+        class="preview-img"
+        alt="Preview produk"
+      >
+
+    </div>
+
+    <input
+      type="file"
+      id="productImage"
+      accept="image/*"
+    >
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="productName">
+      Nama Produk
+    </label>
+
+    <input
+      id="productName"
+      type="text"
+      placeholder="Contoh: Kemeja Casual Premium"
+    >
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="productPrice">
+      Harga
+    </label>
+
+    <input
+      id="productPrice"
+      type="number"
+      inputmode="numeric"
+      placeholder="99000"
+    >
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="category">
+      Kategori
+    </label>
+
+    <select id="category">
+
+      <option value="fashion">
+        Fashion
+      </option>
+
+      <option value="makanan">
+        Makanan & Minuman
+      </option>
+
+      <option value="kecantikan">
+        Kecantikan
+      </option>
+
+      <option value="elektronik">
+        Elektronik
+      </option>
+
+      <option value="rumah">
+        Rumah Tangga
+      </option>
+
+      <option value="aksesoris">
+        Aksesoris
+      </option>
+
+      <option value="lainnya">
+        Lainnya
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="promotion">
+      Gaya Promosi
+    </label>
+
+    <select id="promotion">
+
+      <option value="profesional">
+        Menarik & Profesional
+      </option>
+
+      <option value="santai">
+        Santai & Friendly
+      </option>
+
+      <option value="viral">
+        Viral & Kekinian
+      </option>
+
+      <option value="premium">
+        Premium & Elegan
+      </option>
+
+      <option value="jualan">
+        Fokus Jualan
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="detail">
+      Detail Produk
+    </label>
+
+    <textarea
+      id="detail"
+      placeholder="Contoh: bahan lembut, nyaman dipakai, cocok untuk kerja dan nongkrong..."
+    ></textarea>
+
+  </div>
+
+
+  <button
+    class="btn btn-green generate"
+    id="generateButton"
+    onclick="generateContent()"
+  >
+    ✨ GENERATE KONTEN
+  </button>
+
+  <div class="loading" id="loading">
+    <span class="spinner"></span>
+    JualinAI sedang membuat konten...
+  </div>
+
+</div>
+
+
+<!-- RIWAYAT -->
+<div class="card">
+
+  <h2>🕘 Riwayat Konten</h2>
+
+  <p class="card-subtitle">
+    Konten yang pernah kamu buat tersimpan di HP ini.
+  </p>
+
+  <div id="historyList"></div>
+
+  <button
+    class="btn btn-outline"
+    style="margin-top:15px"
+    onclick="clearHistory()"
+  >
+    🗑️ Hapus Semua Riwayat
+  </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="features">
+
+<div class="container">
+
+  <h2 class="section-title">
+    Semua kebutuhan konten
+    <span class="green">dalam satu aplikasi.</span>
+  </h2>
+
+  <p class="section-text">
+    Tidak perlu bingung membuat konten jualan setiap hari.
+    JualinAI membantu menyiapkan konten produk dengan cepat.
+  </p>
+
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <div class="feature-icon">📸</div>
+      <h3>AI Produk</h3>
+      <p>
+        Upload foto produk dan dapatkan konten promosi
+        secara otomatis.
+      </p>
+    </div>
+
+
+    <div class="feature">
+      <div class="feature-icon">✍️</div>
+      <h3>Caption AI</h3>
+      <p>
+        Buat caption menarik untuk WhatsApp,
+        Instagram dan marketplace.
+      </p>
+    </div>
+
+
+    <div class="feature">
+      <div class="feature-icon">🏷️</div>
+      <h3>Judul & Deskripsi</h3>
+      <p>
+        AI membantu membuat judul produk dan
+        deskripsi yang menarik.
+      </p>
+    </div>
+
+
+    <div class="feature">
+      <div class="feature-icon">#️⃣</div>
+      <h3>Hashtag</h3>
+      <p>
+        Dapatkan rekomendasi hashtag sesuai
+        produk dan target pembeli.
+      </p>
+    </div>
+
+
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>WhatsApp</h3>
+      <p>
+        Bagikan konten produk langsung ke WhatsApp
+        dengan sekali tekan.
+      </p>
+    </div>
+
+
+    <div class="feature">
+      <div class="feature-icon">💾</div>
+      <h3>Riwayat Konten</h3>
+      <p>
+        Konten yang dibuat tersimpan di perangkat
+        sehingga mudah digunakan kembali.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    © 2026 JualinAI — Bantu jualan lebih mudah.
+  </div>
+</footer>
+
+
+<div class="toast" id="toast">
+  Berhasil!
+</div>
+
+
+<script>
+
+/* =========================================
+   JUALIN AI - GENERATOR
+   SEMUA JAVASCRIPT SUDAH DI SINI
+========================================= */
+
+let selectedImage = "";
+
+
+/* =========================================
+   UPLOAD FOTO
+========================================= */
+
+document
+.getElementById("productImage")
+.addEventListener("change", function(event){
+
+  const file = event.target.files[0];
+
+  if(!file){
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    selectedImage = e.target.result;
+
+    const preview =
+      document.getElementById("previewImage");
+
+    const content =
+      document.getElementById("uploadContent");
+
+    preview.src = selectedImage;
+
+    preview.style.display = "block";
+
+    content.style.display = "none";
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+
+/* =========================================
+   FORMAT RUPIAH
+========================================= */
+
+function formatRupiah(value){
+
+  if(!value){
+    return "Rp0";
+  }
+
+  return "Rp" +
+    Number(value)
+    .toLocaleString("id-ID");
+
+}
+
+
+/* =========================================
+   KATEGORI
+========================================= */
+
+function getCategoryName(){
+
+  const category =
+    document.getElementById("category").value;
+
+  const categories = {
+
+    fashion:"Fashion",
+    makanan:"Makanan & Minuman",
+    kecantikan:"Kecantikan",
+    elektronik:"Elektronik",
+    rumah:"Rumah Tangga",
+    aksesoris:"Aksesoris",
+    lainnya:"Produk"
+
+  };
+
+  return categories[category] || "Produk";
+
+}
+
+
+/* =========================================
+   HASHTAG
+========================================= */
+
+function createHashtags(name){
+
+  const category =
+    document.getElementById("category").value;
+
+  let tags = [];
+
+  const clean =
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g,"")
+      .trim()
+      .split(/\s+/)
+      .slice(0,3)
+      .join("");
+
+  if(clean){
+    tags.push("#" + clean);
+  }
+
+  if(category === "fashion"){
+
+    tags.push(
+      "#fashion",
+      "#ootd",
+      "#fashionindonesia",
+      "#bajukeren",
+      "#outfit"
+    );
+
+  }else if(category === "makanan"){
+
+    tags.push(
+      "#kuliner",
+      "#makanan",
+      "#jajan",
+      "#kulinerindonesia",
+      "#makananenak"
+    );
+
+  }else if(category === "kecantikan"){
+
+    tags.push(
+      "#skincare",
+      "#beauty",
+      "#kecantikan",
+      "#beautyindonesia",
+      "#perawatankulit"
+    );
+
+  }else if(category === "elektronik"){
+
+    tags.push(
+      "#elektronik",
+      "#gadgets",
+      "#teknologi",
+      "#produkelektronik",
+      "#barangbagus"
+    );
+
+  }else{
+
+    tags.push(
+      "#produkmurah",
+      "#produkkeren",
+      "#jualanonline",
+      "#promo",
+      "#olshop"
+    );
+
+  }
+
+  return [...new Set(tags)].slice(0,6).join(" ");
+
+}
+
+
+/* =========================================
+   DESKRIPSI OTOMATIS
+========================================= */
+
+function createDescription(name, detail, style){
+
+  const product =
+    name || "produk ini";
+
+  const detailText =
+    detail ||
+    "memiliki kualitas yang nyaman dan cocok digunakan sehari-hari.";
+
+  if(style === "premium"){
+
+    return product +
+      " hadir dengan kualitas premium dan tampilan elegan. " +
+      detailText +
+      " Pilihan tepat untuk kamu yang mengutamakan kualitas dan gaya.";
+
+  }
+
+  if(style === "santai"){
+
+    return "Lagi cari " + product +
+      " yang keren dan nyaman? " +
+      detailText +
+      " Cocok banget buat dipakai sehari-hari. Yuk punya sekarang!";
+
+  }
+
+  if(style === "viral"){
+
+    return "Wajib masuk wishlist! 🔥 " +
+      product +
+      " dengan " +
+      detailText +
+      " Cocok buat kamu yang ingin tampil kekinian. Jangan sampai kehabisan!";
+
+  }
+
+  if(style === "jualan"){
+
+    return product +
+      " dengan " +
+      detailText +
+      " Cocok untuk kebutuhan sehari-hari. " +
+      "Buruan pesan sebelum kehabisan! 🔥";
+
+  }
+
+  return product +
+    " pilihan untuk kamu yang mencari produk berkualitas. " +
+    detailText +
+    " Cocok digunakan sehari-hari. " +
+    "Pesan sekarang dan jangan sampai kehabisan!";
+
+}
+
+
+/* =========================================
+   GENERATE
+========================================= */
+
+function generateContent(){
+
+  const name =
+    document.getElementById("productName")
+    .value.trim();
+
+  const price =
+    document.getElementById("productPrice")
+    .value;
+
+  const detail =
+    document.getElementById("detail")
+    .value.trim();
+
+  const style =
+    document.getElementById("promotion")
+    .value;
+
+
+  if(!name){
+
+    showToast("Masukkan nama produk terlebih dahulu.");
+
+    document
+      .getElementById("productName")
+      .focus();
+
+    return;
+
+  }
+
+
+  const button =
+    document.getElementById("generateButton");
+
+  const loading =
+    document.getElementById("loading");
+
+
+  button.style.display = "none";
+  loading.style.display = "block";
+
+
+  setTimeout(function(){
+
+    const description =
+      createDescription(
+        name,
+        detail,
+        style
+      );
+
+    const hashtags =
+      createHashtags(name);
+
+    const priceText =
+      formatRupiah(price);
+
+
+    document
+      .getElementById("resultTitle")
+      .textContent = name;
+
+
+    document
+      .getElementById("resultDescription")
+      .textContent = description;
+
+
+    document
+      .getElementById("resultPrice")
+      .textContent = priceText;
+
+
+    document
+      .getElementById("resultHashtags")
+      .textContent = hashtags;
+
+
+    document
+      .getElementById("resultCard")
+      .style.display = "block";
+
+
+    const data = {
+
+      id:Date.now(),
+
+      tanggal:new Date()
+        .toLocaleString("id-ID"),
+
+      nama:name,
+
+      harga:priceText,
+
+      deskripsi:description,
+
+      hashtag:hashtags,
+
+      image:selectedImage
+
+    };
+
+
+    saveHistory(data);
+
+
+    loading.style.display = "none";
+
+    button.style.display = "block";
+
+
+    document
+      .getElementById("resultCard")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+
+
+    showToast("Konten berhasil dibuat! ✨");
+
+  },900);
+
+}
+
+
+/* =========================================
+   COPY KONTEN
+========================================= */
+
+function getContentText(){
+
+  const title =
+    document
+      .getElementById("resultTitle")
+      .textContent;
+
+  const description =
+    document
+      .getElementById("resultDescription")
+      .textContent;
+
+  const price =
+    document
+      .getElementById("resultPrice")
+      .textContent;
+
+  const hashtags =
+    document
+      .getElementById("resultHashtags")
+      .textContent;
+
+
+  return (
+    "🔥 " + title + "\n\n" +
+    description + "\n\n" +
+    "💰 Harga: " + price + "\n\n" +
+    hashtags + "\n\n" +
+    "📩 Pesan sekarang!"
+  );
+
+}
+
+
+function copyContent(){
+
+  const text =
+    getContentText();
+
+
+  if(navigator.clipboard){
+
+    navigator.clipboard
+      .writeText(text)
+      .then(function(){
+
+        showToast(
+          "Konten berhasil disalin! 📋"
+        );
+
+      });
+
+  }else{
+
+    const textarea =
+      document.createElement("textarea");
+
+    textarea.value = text;
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+
+    document.execCommand("copy");
+
+    textarea.remove();
+
+    showToast(
+      "Konten berhasil disalin! 📋"
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+function shareWhatsApp(){
+
+  const text =
+    encodeURIComponent(
+      getContentText()
+    );
+
+  const url =
+    "https://wa.me/?text=" + text;
+
+  window.open(
+    url,
+    "_blank"
+  );
+
+}
+
+
+/* =========================================
+   SIMPAN RIWAYAT
+========================================= */
+
+function saveHistory(data){
+
+  let history =
+    JSON.parse(
+      localStorage.getItem(
+        "jualinai_history"
+      ) || "[]"
+    );
+
+
+  history.unshift(data);
+
+
+  /* Maksimal 30 riwayat */
+
+  history =
+    history.slice(0,30);
+
+
+  localStorage.setItem(
+    "jualinai_history",
+    JSON.stringify(history)
+  );
+
+
+  renderHistory();
+
+}
+
+
+/* =========================================
+   TAMPILKAN RIWAYAT
+========================================= */
+
+function renderHistory(){
+
+  const container =
+    document.getElementById(
+      "historyList"
+    );
+
+
+  let history =
+    JSON.parse(
+      localStorage.getItem(
+        "jualinai_history"
+      ) || "[]"
+    );
+
+
+  if(history.length === 0){
+
+    container.innerHTML =
+      '<p style="color:#718078">' +
+      'Belum ada riwayat konten.' +
+      '</p>';
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    history
+    .map(function(item){
+
+      return `
+
+        <div class="history-item">
+
+          <strong>
+            ${escapeHtml(item.nama)}
+          </strong>
+
+          <small>
+            ${escapeHtml(item.tanggal)}
+          </small>
+
+          <div style="margin-top:8px">
+            ${escapeHtml(item.harga)}
+          </div>
+
+          <div
+            style="
+              color:#18d85c;
+              margin-top:5px;
+            "
+          >
+            ${escapeHtml(item.hashtag)}
+          </div>
+
+          <div class="history-actions">
+
+            <button
+              class="small-btn"
+              onclick="loadHistory(${item.id})"
+            >
+              Buka
+            </button>
+
+            <button
+              class="small-btn"
+              onclick="deleteHistory(${item.id})"
+            >
+              Hapus
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+    })
+    .join("");
+
+}
+
+
+/* =========================================
+   BUKA RIWAYAT
+========================================= */
+
+function loadHistory(id){
+
+  let history =
+    JSON.parse(
+      localStorage.getItem(
+        "jualinai_history"
+      ) || "[]"
+    );
+
+
+  const item =
+    history.find(
+      x => x.id === id
+    );
+
+
+  if(!item){
+    return;
+  }
+
+
+  document
+    .getElementById("resultTitle")
+    .textContent = item.nama;
+
+
+  document
+    .getElementById("resultDescription")
+    .textContent = item.deskripsi;
+
+
+  document
+    .getElementById("resultPrice")
+    .textContent = item.harga;
+
+
+  document
+    .getElementById("resultHashtags")
+    .textContent = item.hashtag;
+
+
+  document
+    .getElementById("resultCard")
+    .style.display = "block";
+
+
+  document
+    .getElementById("resultCard")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================
+   HAPUS SATU RIWAYAT
+========================================= */
+
+function deleteHistory(id){
+
+  let history =
+    JSON.parse(
+      localStorage.getItem(
+        "jualinai_history"
+      ) || "[]"
+    );
+
+
+  history =
+    history.filter(
+      item => item.id !== id
+    );
+
+
+  localStorage.setItem(
+    "jualinai_history",
+    JSON.stringify(history)
+  );
+
+
+  renderHistory();
+
+  showToast(
+    "Riwayat dihapus."
+  );
+
+}
+
+
+/* =========================================
+   HAPUS SEMUA
+========================================= */
+
+function clearHistory(){
+
+  const yes =
+    confirm(
+      "Hapus semua riwayat konten?"
+    );
+
+
+  if(!yes){
+    return;
+  }
+
+
+  localStorage.removeItem(
+    "jualinai_history"
+  );
+
+
+  renderHistory();
+
+  showToast(
+    "Semua riwayat dihapus."
+  );
+
+}
+
+
+/* =========================================
+   GENERATE LAGI
+========================================= */
+
+function generateAgain(){
+
+  document
+    .getElementById("resultCard")
+    .style.display = "none";
+
+
+  document
+    .getElementById("generator")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================
+   SCROLL
+========================================= */
+
+function scrollToGenerator(){
+
+  document
+    .getElementById("generator")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function showToast(message){
+
+  const toast =
+    document.getElementById("toast");
+
+
+  toast.textContent =
+    message;
+
+
+  toast.classList.add("show");
+
+
+  setTimeout(function(){
+
+    toast.classList.remove("show");
+
+  },2200);
+
+}
+
+
+/* =========================================
+   KEAMANAN HTML RIWAYAT
+========================================= */
+
+function escapeHtml(text){
+
+  return String(text || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================
+   LOAD RIWAYAT SAAT DIBUKA
+========================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function(){
+
+    renderHistory();
+
+  }
+);
+
+</script>
+
+</body>
 </html>
